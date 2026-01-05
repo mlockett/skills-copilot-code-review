@@ -876,7 +876,6 @@ document.addEventListener("DOMContentLoaded", () => {
         // Display the first active announcement
         const announcement = announcements[0];
         announcementBanner.textContent = announcement.message;
-        announcementBanner.setAttribute('aria-label', announcement.message);
         announcementBanner.classList.remove('hidden');
       }
     } catch (error) {
