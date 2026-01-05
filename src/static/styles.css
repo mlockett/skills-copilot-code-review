@@ -666,9 +666,20 @@ footer {
 }
 
 .announcement-banner {
-  background-color: #357a38;
+  background-color: var(--success);
   color: white;
   text-align: center;
   padding: 15px;
   font-weight: bold;
+}
+
+.announcement-banner.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .announcement-banner {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
 }

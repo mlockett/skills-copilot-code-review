@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signup-form");
   const activityInput = document.getElementById("activity");
   const closeRegistrationModal = document.querySelector(".close-modal");
+  const announcementBanner = document.getElementById("announcement-banner");
 
   // Search and filter elements
   const searchInput = document.getElementById("activity-search");
@@ -861,7 +862,29 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeRangeFilter,
   };
 
+  // Function to fetch and display announcements
+  async function fetchAnnouncements() {
+    try {
+      const response = await fetch("/announcements");
+      if (!response.ok) {
+        console.error("Failed to fetch announcements");
+        return;
+      }
+      const announcements = await response.json();
+      
+      if (announcements.length > 0) {
+        // Display the first active announcement
+        const announcement = announcements[0];
+        announcementBanner.textContent = announcement.message;
+        announcementBanner.classList.remove('hidden');
+      }
+    } catch (error) {
+      console.error("Error fetching announcements:", error);
+    }
+  }
+
   // Initialize app
+  fetchAnnouncements();
   checkAuthentication();
   initializeFilters();
   fetchActivities();
